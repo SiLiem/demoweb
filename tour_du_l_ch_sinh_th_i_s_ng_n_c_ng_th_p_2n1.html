@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Sông Nước – Miền Di Sản – Sắc Hoa Đồng Tháp (2N1Đ)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        mekong: {
+                            50: '#f0fdf9',
+                            100: '#ccfbef',
+                            200: '#99f6e0',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488', // Xanh ngọc sông nước chủ đạo
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        lotus: {
+                            50: '#fff1f5',
+                            100: '#ffe4ec',
+                            200: '#fecdd9',
+                            400: '#fb7196',
+                            500: '#f43f72', // Hồng sen Đồng Tháp
+                            600: '#e11d58',
+                        },
+                        alluvial: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            400: '#facc15',
+                            500: '#eab308', // Vàng nắng phù sa / hoa cúc mâm xôi
+                            600: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations & glassmorphism */
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(15, 118, 110, 0.55), rgba(19, 78, 74, 0.85)), 
+                              url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+        .wave-divider {
+            position: relative;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(13, 148, 136, 0.15), 0 8px 10px -6px rgba(13, 148, 136, 0.1);
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 1.25rem;
+            width: 3px;
+            background: linear-gradient(to bottom, #14b8a6, #f43f72, #eab308);
+            border-radius: 999px;
+        }
+        @media (min-width: 768px) {
+            .timeline-line::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-mekong-50/40 text-slate-800 antialiased selection:bg-mekong-600 selection:text-white">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm border-b border-mekong-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-mekong-500 to-mekong-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-water text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg sm:text-xl text-mekong-900 block leading-tight">Sắc Hoa Đồng Tháp</span>
+                        <span class="text-xs font-medium text-lotus-600 tracking-wider uppercase">Du Lịch Sinh Thái Đường Thủy</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#tong-quan" class="text-sm font-medium text-slate-700 hover:text-mekong-600 transition-colors">Tổng quan</a>
+                    <a href="#diem-nhan" class="text-sm font-medium text-slate-700 hover:text-mekong-600 transition-colors">Điểm nhấn</a>
+                    <a href="#lich-trinh" class="text-sm font-medium text-slate-700 hover:text-mekong-600 transition-colors">Lịch trình 2N1Đ</a>
+                    <a href="#luu-y" class="text-sm font-medium text-slate-700 hover:text-mekong-600 transition-colors">Thông tin vận hành</a>
+                    <button onclick="openBookingModal()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-mekong-600 to-mekong-500 hover:from-mekong-700 hover:to-mekong-600 text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-ship"></i> Đặt Tour Ngay
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-mekong-800 hover:bg-mekong-100 focus:outline-none" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-mekong-100 px-4 pt-3 pb-6 space-y-3 shadow-xl">
+            <a href="#tong-quan" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-mekong-50 hover:text-mekong-700">Tổng quan hành trình</a>
+            <a href="#diem-nhan" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-mekong-50 hover:text-mekong-700">Điểm nhấn trải nghiệm</a>
+            <a href="#lich-trinh" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-mekong-50 hover:text-mekong-700">Lịch trình chi tiết 2N1Đ</a>
+            <a href="#luu-y" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-mekong-50 hover:text-mekong-700">Thông tin tuyến điểm</a>
+            <div class="pt-2">
+                <button onclick="openBookingModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-mekong-600 to-mekong-500 text-white font-semibold shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Đăng Ký Tư Vấn & Đặt Tour
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-bg relative pt-32 pb-24 sm:pt-40 sm:pb-32 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-mekong-100 text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-alluvial-400 animate-ping"></span>
+                    Tuyến Du Lịch Đường Thủy Liên Tỉnh Đặc Sắc
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 drop-shadow-sm">
+                    Hành Trình Sông Nước – <br class="hidden sm:inline">
+                    <span class="text-alluvial-400">Miền Di Sản</span> & <span class="text-lotus-200">Sắc Hoa Đồng Tháp</span>
+                </h1>
+
+                <!-- Route Pill -->
+                <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-medium text-white/95 bg-mekong-900/50 backdrop-blur-md p-3.5 rounded-2xl border border-white/15 mb-8">
+                    <i class="fa-solid fa-route text-alluvial-400 ml-1"></i>
+                    <span>Mỹ Tho</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-mekong-300"></i>
+                    <span>Cái Bè</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-mekong-300"></i>
+                    <span>Tân Phong</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-mekong-300"></i>
+                    <span>Sa Đéc</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-mekong-300"></i>
+                    <span>Cao Lãnh</span>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openBookingModal()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-lotus-500 to-lotus-600 hover:from-lotus-600 hover:to-lotus-500 text-white font-bold text-base shadow-xl shadow-lotus-900/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-calendar-check"></i> Đặt Giữ Chỗ Ngay
+                    </button>
+                    <a href="#lich-trinh" class="px-8 py-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-base transition-all flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-compass"></i> Xem Lịch Trình 2N1Đ
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Wave SVG -->
+        <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-12 sm:h-20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.38,191.68,104.22,236.4,93.08,278.47,64.4,321.39,56.44Z" class="fill-mekong-50/40"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ==================== QUICK INFO CARDS (TỔNG QUAN) ==================== -->
+    <section id="tong-quan" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Card 1: Thời gian -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-mekong-100 flex items-start gap-4 card-hover">
+                <div class="w-12 h-12 rounded-2xl bg-mekong-100 text-mekong-700 flex items-center justify-center shrink-0 text-xl">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Thời Lượng</p>
+                    <h3 class="text-lg font-bold text-slate-800 mt-0.5">02 Ngày 01 Đêm</h3>
+                    <p class="text-sm text-slate-500 mt-1">Nghỉ đêm tại TP. Sa Đéc bên dòng Sa Giang</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Phương tiện -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-mekong-100 flex items-start gap-4 card-hover">
+                <div class="w-12 h-12 rounded-2xl bg-alluvial-100 text-alluvial-600 flex items-center justify-center shrink-0 text-xl">
+                    <i class="fa-solid fa-ferry"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Phương Tiện</p>
+                    <h3 class="text-lg font-bold text-slate-800 mt-0.5">Tàu Du Lịch & Ô Tô</h3>
+                    <p class="text-sm text-slate-500 mt-1">Kết hợp xe điện sinh thái & xe đạp miệt vườn</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Điểm đón -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-mekong-100 flex items-start gap-4 card-hover">
+                <div class="w-12 h-12 rounded-2xl bg-lotus-100 text-lotus-600 flex items-center justify-center shrink-0 text-xl">
+                    <i class="fa-solid fa-anchor"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Điểm Khởi Hành</p>
+                    <h3 class="text-lg font-bold text-slate-800 mt-0.5">Bến Tàu Mỹ Tho</h3>
+                    <p class="text-sm text-slate-500 mt-1">Số 08 đường 30/4, Phường Mỹ Tho (07:00)</p>
+                </div>
+            </div>
+
+            <!-- Card 4: Điểm kết thúc -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-mekong-100 flex items-start gap-4 card-hover">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-xl">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Điểm Kết Thúc</p>
+                    <h3 class="text-lg font-bold text-slate-800 mt-0.5">TP. Cao Lãnh</h3>
+                    <p class="text-sm text-slate-500 mt-1">Trả đoàn tại điểm hẹn Cao Lãnh (16:30 Ngày 2)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ĐIỂM NHẤN TRẢI NGHIỆM ==================== -->
+    <section id="diem-nhan" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-mekong-600 font-semibold text-sm uppercase tracking-widest">Tinh Hoa Miền Tây Nam Bộ</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">Những Trải Nghiệm Không Thể Bỏ Lỡ</h2>
+                <p class="text-slate-600 text-base">Sự giao thoa hoàn hảo giữa du lịch sinh thái sông Tiền, di sản kiến trúc nhà cổ trăm năm, làng nghề truyền thống và thủ phủ hoa kiểng Sa Đéc.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Highlight 1 -->
+                <div class="group rounded-3xl overflow-hidden bg-mekong-50/50 border border-mekong-100 shadow-sm card-hover flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/0d9488/ffffff?text=Du+Ngoan+Song+Tien'"
+                             alt="Du ngoạn sông Tiền" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-mekong-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                            <i class="fa-solid fa-water mr-1"></i> Đường Thủy Sông Tiền
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Du Ngoạn Sông Tiền & Cù Lao Tân Phong</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Xuôi dòng sông Tiền ngắm cù lao xanh mát, đạp xe dưới tán vườn cây ăn trái trĩu quả, tự tay làm bánh dân gian tại Vườn Nhà Ngoại và thưởng thức dừa tươi ngay trên tàu.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="group rounded-3xl overflow-hidden bg-alluvial-50/50 border border-alluvial-200/70 shadow-sm card-hover flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1599708153386-62bf3f035c78?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/ca8a04/ffffff?text=Lang+Co+Dong+Hoa+Hiep'"
+                             alt="Kiến trúc nhà cổ Nam Bộ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-alluvial-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                            <i class="fa-solid fa-landmark mr-1"></i> Di Sản Kiến Trúc
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Làng Cổ Đông Hòa Hiệp & Nhà Cổ Huỳnh Thủy Lê</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Chiêm ngưỡng những ngôi nhà cổ trăm tuổi (Nhà cổ Ba Đức, ông Võ, ông Kiệt) và lắng nghe câu chuyện tình vượt thời gian gắn với tiểu thuyết "Người tình" tại Sa Đéc.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="group rounded-3xl overflow-hidden bg-lotus-50/50 border border-lotus-100 shadow-sm card-hover flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/e11d58/ffffff?text=Lang+Hoa+Sa+Dec'"
+                             alt="Làng hoa Sa Đéc" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-lotus-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                            <i class="fa-solid fa-spa mr-1"></i> Sắc Hoa Đồng Tháp
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Làng Hoa Sa Đéc & Ngôi Nhà Hoa Ếch</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Lạc bước giữa thủ phủ hoa kiểng miền Tây với kỹ thuật trồng hoa trên giàn độc đáo, check-in Ngôi Nhà Hoa Ếch và dâng hương tại Khu di tích Quốc gia Đặc biệt Nguyễn Sinh Sắc.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LỊCH TRÌNH CHI TIẾT 2N1Đ ==================== -->
+    <section id="lich-trinh" class="py-16 sm:py-24 bg-gradient-to-b from-mekong-50/70 via-white to-lotus-50/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1 rounded-full bg-mekong-100 text-mekong-800 text-xs font-bold uppercase tracking-wider mb-3">
+                    Chương Trình Chi Tiết
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Lịch Trình Khám Phá 02 Ngày 01 Đêm</h2>
+                <p class="text-slate-600">Hành trình được thiết kế khoa học, kết hợp nhịp nhàng giữa trải nghiệm đường thủy thư thái và khám phá văn hóa bản địa.</p>
+
+                <!-- Day Filter Tabs -->
+                <div class="inline-flex p-1.5 bg-white rounded-2xl shadow-md border border-mekong-100 mt-8">
+                    <button onclick="filterDay('all')" id="tab-all" class="day-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-mekong-600 text-white shadow cursor-pointer">
+                        Tất cả (2 Ngày)
+                    </button>
+                    <button onclick="filterDay('day1')" id="tab-day1" class="day-tab px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-mekong-700 transition-all cursor-pointer">
+                        Ngày 1: Mỹ Tho – Sa Đéc
+                    </button>
+                    <button onclick="filterDay('day2')" id="tab-day2" class="day-tab px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-mekong-700 transition-all cursor-pointer">
+                        Ngày 2: Sa Đéc – Cao Lãnh
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== NGÀY 1 ==================== -->
+            <div id="section-day1" class="mb-16 transition-all duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-gradient-to-r from-mekong-700 to-mekong-600 text-white p-6 sm:p-8 rounded-3xl shadow-lg mb-10">
+                    <div>
+                        <span class="text-mekong-200 text-xs font-bold uppercase tracking-widest">Ngày Khởi Hành • Chặng 1</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1">NGÀY 1: MỸ THO – RẠCH GẦM – CÁI BÈ – TÂN PHONG – SA ĐÉC</h3>
+                    </div>
+                    <div class="mt-4 sm:mt-0 flex items-center gap-2 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl text-sm font-medium shrink-0">
+                        <i class="fa-solid fa-utensils text-alluvial-300"></i> Ăn Trưa, Tối • Nghỉ đêm Sa Đéc
+                    </div>
+                </div>
+
+                <!-- Timeline Day 1 -->
+                <div class="relative timeline-line space-y-8 pl-12 md:pl-0">
+                    
+                    <!-- Item 1.1 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-mekong-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-flag-checkered text-sm"></i>
+                        </div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-mekong-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-mekong-100 text-mekong-800 text-xs font-bold">07:00 – 07:30</span>
+                                <span class="text-xs font-medium text-slate-500"><i class="fa-solid fa-location-dot text-lotus-500 mr-1"></i>Bến tàu Mỹ Tho</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">ĐÓN KHÁCH – KHỞI HÀNH</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Đón quý khách tại <strong>Trung tâm Xúc tiến Du lịch (số 08 đường 30/4, phường Mỹ Tho)</strong>. Hướng dẫn viên chào đón, giới thiệu chương trình và những điểm đến nổi bật trong hành trình.
+                            </p>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                    </div>
+
+                    <!-- Item 1.2 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-mekong-500 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-ship text-sm"></i>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-mekong-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-mekong-100 text-mekong-800 text-xs font-bold">07:30 – 08:30</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-700 text-xs font-medium"><i class="fa-solid fa-ferry mr-1"></i>Tàu du lịch</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">DU NGOẠN SÔNG TIỀN</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Quý khách lên tàu du lịch bắt đầu hành trình khám phá sông Tiền. Ngắm nhìn cảnh quan sông nước hữu tình, những cù lao xanh mát, tàu thuyền qua lại và cuộc sống bình dị của người dân miền sông nước.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 1.3 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-amber-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-monument text-sm"></i>
+                        </div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-mekong-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">08:30 – 09:00</span>
+                                <span class="text-xs font-medium text-slate-500"><i class="fa-solid fa-book-open text-amber-600 mr-1"></i>Di tích lịch sử</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">THAM QUAN KHU DI TÍCH CHIẾN THẮNG RẠCH GẦM – XOÀI MÚT</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Đến tham quan Khu di tích Chiến thắng Rạch Gầm – Xoài Mút, tìm hiểu chiến công lịch sử vang dội năm 1785 của quân dân Tây Sơn dưới sự chỉ huy của Anh hùng dân tộc Nguyễn Huệ.
+                            </p>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                    </div>
+
+                    <!-- Item 1.4 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-alluvial-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-house-chimney text-sm"></i>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-mekong-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-alluvial-100 text-alluvial-800 text-xs font-bold">09:00 – 11:00</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-medium"><i class="fa-solid fa-car-side mr-1"></i>Tàu & Xe điện</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">KHÁM PHÁ LÀNG CỔ ĐÔNG HÒA HIỆP</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Tiếp tục hành trình đến Cái Bè, tham quan Làng cổ Đông Hòa Hiệp – nơi lưu giữ những ngôi nhà cổ mang đậm kiến trúc Nam Bộ: <strong>Nhà cổ Ba Đức, Nhà cổ ông Võ, Nhà cổ ông Kiệt</strong> (kết hợp xe điện đưa rước tại nhà cổ ông Kiệt); tìm hiểu kiến trúc, nếp sống và văn hóa Nam Bộ xưa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 1.5 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-utensils text-sm"></i>
+                        </div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-mekong-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold">11:00 – 13:30</span>
+                                <span class="text-xs font-medium text-orange-600"><i class="fa-solid fa-bowl-rice mr-1"></i>Bữa trưa đặc sản</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">THƯỞNG THỨC ẨM THỰC MIỆT VƯỜN</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Dùng cơm trưa tại <strong>Nhà cổ ông Kiệt</strong>, thưởng thức những món ăn dân dã, mang hương vị đặc trưng của miền Tây Nam Bộ. Nghỉ ngơi, thư giãn trong không gian nhà cổ thanh bình.
+                            </p>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                    </div>
+
+                    <!-- Item 1.6 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-teal-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-hands-holding-circle text-sm"></i>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-mekong-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">13:30 – 14:30</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-700 text-xs font-medium"><i class="fa-solid fa-ferry mr-1"></i>Tàu du lịch</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">TRẢI NGHIỆM LÀNG NGHỀ TRUYỀN THỐNG CÁI BÈ</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Tham quan các cơ sở sản xuất <strong>bánh tráng, cốm, bánh phồng sữa</strong> và tìm hiểu quy trình làm ra những sản phẩm truyền thống. Trải nghiệm đời sống lao động của người dân và mua sắm đặc sản làm quà.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 1.7 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-bicycle text-sm"></i>
+                        </div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-mekong-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">14:30 – 16:00</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-medium"><i class="fa-solid fa-person-biking mr-1"></i>Tàu & Xe đạp</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">KHÁM PHÁ CÙ LAO TÂN PHONG</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Tàu đưa quý khách đến Cù lao Tân Phong, tham quan vườn cây ăn trái xanh mát. Ghé thăm <strong>vườn nhà ngoại</strong>, trải nghiệm làm bánh thủ công, thưởng thức trái cây theo mùa và giao lưu cùng người dân (phối hợp Mekong Rustic Riverside di chuyển bằng xe đạp).
+                            </p>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                    </div>
+
+                    <!-- Item 1.8 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-mekong-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-sun text-sm"></i>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-mekong-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-mekong-100 text-mekong-800 text-xs font-bold">16:00 – 17:00</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-700 text-xs font-medium"><i class="fa-solid fa-ferry mr-1"></i>Tàu du lịch</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">DU NGOẠN SÔNG TIỀN – ĐẾN SA ĐÉC</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Tạm biệt Cù lao Tân Phong, quý khách tiếp tục hành trình trên sông Tiền hướng về Sa Đéc. Ngắm nhìn cảnh quan hoàng hôn hai bên bờ sông, những xóm làng và vườn cây trù phú.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 1.9 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-bed text-sm"></i>
+                        </div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-mekong-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">17:00 – 20:00</span>
+                                <span class="text-xs font-medium text-indigo-600"><i class="fa-solid fa-moon mr-1"></i>Nghỉ đêm tại Sa Đéc</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">NHẬN PHÒNG – THƯỞNG THỨC ẨM THỰC ĐỒNG THÁP</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                <strong>17:00 – 18:00:</strong> Xe điện (Hội quán Cùng nhau làm Du lịch) đưa quý khách về khách sạn nhận phòng.<br>
+                                <strong>18:00 – 20:00:</strong> Dùng bữa tối với các món đặc sản địa phương. Tự do dạo phố, khám phá không khí yên bình của Sa Đéc bên dòng Sa Giang về đêm.
+                            </p>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ==================== NGÀY 2 ==================== -->
+            <div id="section-day2" class="transition-all duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-gradient-to-r from-lotus-600 to-lotus-500 text-white p-6 sm:p-8 rounded-3xl shadow-lg mb-10">
+                    <div>
+                        <span class="text-lotus-100 text-xs font-bold uppercase tracking-widest">Ngày Thứ Hai • Chặng 2</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1">NGÀY 2: SA ĐÉC – LÀNG HOA – CAO LÃNH</h3>
+                        <p class="text-lotus-100 text-sm mt-1">Hành trình khám phá sắc hoa, kiến trúc cổ và dấu ấn lịch sử</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 flex items-center gap-2 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl text-sm font-medium shrink-0">
+                        <i class="fa-solid fa-utensils text-alluvial-300"></i> Ăn Sáng, Trưa • Kết thúc 16:30
+                    </div>
+                </div>
+
+                <!-- Timeline Day 2 -->
+                <div class="relative timeline-line space-y-8 pl-12 md:pl-0">
+
+                    <!-- Item 2.1 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-mug-hot text-sm"></i>
+                        </div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-lotus-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">06:30 – 07:30</span>
+                                <span class="text-xs font-medium text-slate-500">Khách sạn Sa Đéc</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">ĐIỂM TÂM SÁNG – TRẢ PHÒNG</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Quý khách dùng điểm tâm sáng tại khách sạn (thưởng thức đặc sản Hủ tiếu Sa Đéc trứ danh), làm thủ tục trả phòng chuẩn bị cho hành trình khám phá thủ phủ hoa.
+                            </p>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                    </div>
+
+                    <!-- Item 2.2 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-lotus-500 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-fan text-sm"></i>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-lotus-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-lotus-100 text-lotus-700 text-xs font-bold">07:30 – 09:30</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-lotus-50 text-lotus-700 text-xs font-medium"><i class="fa-solid fa-camera mr-1"></i>Check-in Làng Hoa</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">KHÁM PHÁ LÀNG HOA SA ĐÉC</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Đến Làng hoa Sa Đéc – làng nghề trồng hoa kiểng nổi tiếng miền Tây. Tham quan các nhà vườn, chiêm ngưỡng giàn hoa rực rỡ sắc màu, tìm hiểu kỹ thuật trồng hoa trên giàn độc đáo và tự do chụp ảnh, mua hoa kiểng làm quà.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2.3 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-heart text-sm"></i>
+                        </div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-lotus-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">09:30 – 10:30</span>
+                                <span class="text-xs font-medium text-rose-600">Kiến trúc Đông – Tây</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">THAM QUAN NHÀ CỔ HUỲNH THỦY LÊ</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Tham quan công trình kiến trúc độc đáo kết hợp hài hòa giữa phong cách Việt, Hoa và Pháp. Nghe thuyết minh về lịch sử ngôi nhà và câu chuyện tình nổi tiếng gắn với tác phẩm văn học <em>"Người tình" (L'Amant)</em>.
+                            </p>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                    </div>
+
+                    <!-- Item 2.4 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-frog text-sm"></i>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-lotus-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">10:30 – 11:30</span>
+                                <span class="text-xs font-medium text-emerald-700">Điểm du lịch sinh thái</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">THAM QUAN NGÔI NHÀ HOA ẾCH</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Đến Ngôi Nhà Hoa Ếch, tham quan không gian kiến trúc độc bản, cảnh quan xanh mát và tìm hiểu những câu chuyện thú vị gắn với loài ếch đặc trưng của vùng đất Sa Đéc.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2.5 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-mekong-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-ferry text-sm"></i>
+                        </div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-lotus-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-mekong-100 text-mekong-800 text-xs font-bold">11:30 – 14:30</span>
+                                <span class="text-xs font-medium text-mekong-700">Ăn trưa & Du thuyền</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">DÙNG CƠM TRƯA & DU NGOẠN SÔNG TIỀN ĐẾN CAO LÃNH</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                <strong>11:30 – 13:00:</strong> Dùng bữa trưa với các món ăn đặc sản địa phương, nghỉ ngơi.<br>
+                                <strong>13:00 – 14:30:</strong> Lên tàu tiếp tục hành trình trên sông Tiền hướng về TP. Cao Lãnh, tận hưởng không gian yên bình của miền sông nước.
+                            </p>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                    </div>
+
+                    <!-- Item 2.6 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-lotus-600 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-gopuram text-sm"></i>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-lotus-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-lotus-100 text-lotus-700 text-xs font-bold">14:30 – 15:30</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-700 text-xs font-medium"><i class="fa-solid fa-bus mr-1"></i>Xe ô tô đưa đón</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">THAM QUAN KHU DI TÍCH NGUYỄN SINH SẮC</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Dâng hương tưởng niệm Cụ Phó bảng Nguyễn Sinh Sắc – thân sinh Chủ tịch Hồ Chí Minh. Tham quan khu mộ vòm sen cách điệu, nhà trưng bày và không gian tái hiện làng Hòa An xưa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2.7 -->
+                    <div class="relative md:flex md:justify-between md:items-center group">
+                        <div class="absolute -left-12 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-teal-700 text-white flex items-center justify-center shadow-md ring-4 ring-white z-10">
+                            <i class="fa-solid fa-building-columns text-sm"></i>
+                        </div>
+                        <div class="md:w-[46%] bg-white p-6 rounded-3xl shadow-sm border border-lotus-100 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">15:30 – 16:30</span>
+                                <span class="text-xs font-medium text-teal-700">Kết thúc 16:30</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">THAM QUAN BẢO TÀNG ĐỒNG THÁP & KẾT THÚC</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Tìm hiểu những giá trị lịch sử, văn hóa Óc Eo, truyền thống đấu tranh cách mạng và đời sống của người dân đất Sen Hồng tại Bảo tàng Đồng Tháp.<br>
+                                <strong>16:30:</strong> Kết thúc hành trình 02 ngày 01 đêm. Xe đưa đoàn về điểm hẹn, HDV chia tay và hẹn gặp lại quý khách.
+                            </p>
+                        </div>
+                        <div class="hidden md:block md:w-[46%]"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== THÔNG TIN LƯU Ý & VẬN HÀNH TUYẾN ĐIỂM ==================== -->
+    <section id="luu-y" class="py-14 bg-white border-t border-mekong-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-alluvial-50 to-mekong-50 rounded-3xl p-6 sm:p-10 border border-alluvial-200/80 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-11 h-11 rounded-2xl bg-alluvial-500 text-white flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Thông Tin Lưu Ý & Điều Hành Tuyến Điểm</h3>
+                        <p class="text-xs sm:text-sm text-slate-600">Ghi chú chuyên môn dành cho đoàn khách & đơn vị tổ chức Famtrip / Lữ hành</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white/90 p-5 rounded-2xl border border-alluvial-200/60">
+                        <div class="flex items-center gap-2 text-lotus-600 font-bold text-sm mb-2">
+                            <i class="fa-solid fa-car-side"></i> Tại Làng Hoa Sa Đéc (Phường Sa Đéc)
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Phương tiện di chuyển bằng xe điện nội tuyến (kết hợp Hội quán Cùng nhau làm Du lịch) đang được hoàn thiện thủ tục cấp phép di chuyển nội tuyến. Lịch trình sẽ linh hoạt bố trí xe trung chuyển phù hợp để đảm bảo trải nghiệm tốt nhất cho đoàn.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/90 p-5 rounded-2xl border border-alluvial-200/60">
+                        <div class="flex items-center gap-2 text-mekong-700 font-bold text-sm mb-2">
+                            <i class="fa-solid fa-anchor"></i> Tại Phường Cao Lãnh
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Điểm tập kết dừng tàu tham quan hiện sử dụng bến tạm. Phương tiện trung chuyển từ bến tàu đến Di tích Quốc gia Đặc biệt Mộ cụ Phó bảng Nguyễn Sinh Sắc được Công ty lữ hành bố trí ô tô đưa đón hoặc liên kết trực tiếp Ban Quản lý Di tích tổ chức đón đoàn chu đáo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CALL TO ACTION BANNER ==================== -->
+    <section class="py-16 bg-gradient-to-r from-mekong-800 via-mekong-700 to-teal-800 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <circle cx="15" cy="20" r="25" fill="white" />
+                <circle cx="85" cy="80" r="35" fill="white" />
+            </svg>
+        </div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white/15 text-alluvial-300 text-xs font-bold uppercase tracking-wider mb-4">
+                Sẵn Sàng Khám Phá Đất Sen Hồng
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4">Trải Nghiệm Hành Trình Sông Nước Đáng Nhớ</h2>
+            <p class="text-mekong-100 max-w-2xl mx-auto mb-8 text-base">
+                Đăng ký ngay hôm nay để nhận tư vấn lịch khởi hành gần nhất, báo giá ưu đãi cho khách đoàn, gia đình và doanh nghiệp.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openBookingModal()" class="px-8 py-4 rounded-2xl bg-alluvial-400 hover:bg-alluvial-500 text-slate-900 font-bold text-base shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Đăng Ký Tư Vấn Tour
+                </button>
+                <button onclick="copyItineraryLink()" class="px-8 py-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-base transition-all cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-share-nodes"></i> Chia Sẻ Lịch Trình
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-mekong-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+                        <span class="font-serif font-bold text-xl text-white">Sắc Hoa Đồng Tháp</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Chương trình du lịch sinh thái đường thủy kết nối Mỹ Tho – Cái Bè – Tân Phong – Sa Đéc – Cao Lãnh. Tôn vinh vẻ đẹp sông nước, di sản văn hóa và con người miền Tây Nam Bộ.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Điểm Đón & Trả Đoàn</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-mekong-400 mt-1"></i>
+                            <span><strong>Điểm đón:</strong> Bến tàu Trung tâm Xúc tiến Du lịch – Số 08 đường 30/4, Phường Mỹ Tho.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-flag text-lotus-400 mt-1"></i>
+                            <span><strong>Điểm kết thúc:</strong> Thành phố Cao Lãnh, tỉnh Đồng Tháp.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Liên Hệ Hỗ Trợ</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-alluvial-400"></i>
+                            <span>Hotline tư vấn: 1900 6868 (07:00 – 21:00)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-mekong-400"></i>
+                            <span>dulichsongnuoc@dongthap-eco.vn</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-slate-500">
+                © 2026 Hành Trình Sông Nước – Miền Di Sản – Sắc Hoa Đồng Tháp. Thiết kế dành cho trải nghiệm du lịch sinh thái xanh.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOOKING MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-mekong-100 relative animate-[fadeIn_0.25s_ease-out]">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-mekong-100 text-mekong-700 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-ship"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-slate-900">Đặt Tour Sông Nước Đồng Tháp</h3>
+                    <p class="text-xs text-slate-500">Tuyến Mỹ Tho – Cái Bè – Sa Đéc – Cao Lãnh (2N1Đ)</p>
+                </div>
+            </div>
+
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Họ và tên quý khách *</label>
+                    <input type="text" required placeholder="Nguyễn Văn An" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-mekong-500 focus:ring-2 focus:ring-mekong-200 outline-none text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Số điện thoại *</label>
+                        <input type="tel" required placeholder="0909 xxx xxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-mekong-500 focus:ring-2 focus:ring-mekong-200 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Ngày khởi hành dự kiến *</label>
+                        <input type="date" id="tour-date" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-mekong-500 focus:ring-2 focus:ring-mekong-200 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Số lượng khách</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-mekong-500 focus:ring-2 focus:ring-mekong-200 outline-none text-sm bg-white">
+                            <option value="2">2 khách (Cặp đôi)</option>
+                            <option value="4">3 - 5 khách (Gia đình)</option>
+                            <option value="10">6 - 15 khách (Nhóm bạn)</option>
+                            <option value="20">Đoàn trên 15 khách</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Điểm đón mong muốn</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-mekong-500 focus:ring-2 focus:ring-mekong-200 outline-none text-sm bg-white">
+                            <option>Bến tàu Mỹ Tho (Số 08 đường 30/4)</option>
+                            <option>Hỗ trợ xe đón từ TP.HCM</option>
+                            <option>Đón tại Cái Bè / Sa Đéc</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">Ghi chú thêm (Ăn chay, yêu cầu riêng...)</label>
+                    <textarea rows="2" placeholder="Nhập yêu cầu đặc biệt của đoàn..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-mekong-500 focus:ring-2 focus:ring-mekong-200 outline-none text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-mekong-600 to-mekong-500 hover:from-mekong-700 hover:to-mekong-600 text-white font-bold text-sm shadow-lg transition-all cursor-pointer">
+                    Xác Nhận Gửi Yêu Cầu Đặt Tour
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-slate-900 text-white px-5 py-4 rounded-2xl shadow-2xl border border-mekong-500/40 flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-mekong-500 text-white flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <p id="toast-message" class="text-sm font-medium"></p>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Set default date in modal to tomorrow
+        window.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('tour-date');
+            if (dateInput) {
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 3);
+                dateInput.value = tomorrow.toISOString().split('T')[0];
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filter Day Tabs in Itinerary
+        function filterDay(day) {
+            const day1 = document.getElementById('section-day1');
+            const day2 = document.getElementById('section-day2');
+            const tabs = document.querySelectorAll('.day-tab');
+
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-mekong-600', 'text-white', 'shadow');
+                tab.classList.add('text-slate-600');
+            });
+
+            const activeTab = document.getElementById('tab-' + day);
+            activeTab.classList.add('bg-mekong-600', 'text-white', 'shadow');
+            activeTab.classList.remove('text-slate-600');
+
+            if (day === 'all') {
+                day1.classList.remove('hidden');
+                day2.classList.remove('hidden');
+            } else if (day === 'day1') {
+                day1.classList.remove('hidden');
+                day2.classList.add('hidden');
+            } else if (day === 'day2') {
+                day1.classList.add('hidden');
+                day2.classList.remove('hidden');
+            }
+        }
+
+        // Modal Controls
+        function openBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on outside click
+        document.getElementById('booking-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'booking-modal') {
+                closeBookingModal();
+            }
+        });
+
+        // Show custom toast notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Handle Booking Form Submission
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            closeBookingModal();
+            e.target.reset();
+            showToast('Cảm ơn quý khách! Chuyên viên tư vấn tour Đồng Tháp sẽ liên hệ lại trong ít phút.');
+        }
+
+        // Copy itinerary summary to clipboard
+        function copyItineraryLink() {
+            const summaryText = "Tour Du Lịch Sinh Thái Đường Thủy 2N1Đ: Hành Trình Sông Nước – Miền Di Sản – Sắc Hoa Đồng Tháp (Mỹ Tho – Cái Bè – Tân Phong – Sa Đéc – Cao Lãnh).";
+            const tempInput = document.createElement('textarea');
+            tempInput.value = summaryText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép thông tin tóm tắt hành trình để chia sẻ!');
+            } catch (err) {
+                showToast('Không thể sao chép tự động, vui lòng thử lại.');
+            }
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
